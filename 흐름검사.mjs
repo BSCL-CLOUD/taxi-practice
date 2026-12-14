@@ -89,7 +89,7 @@ try {
   };
   await send('Runtime.enable'); await send('Network.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://localhost:8765/index.html' });
+  await send('Page.navigate', { url: process.argv[3] || 'http://localhost:8765/index.html' });   // 두 번째 값: 올린 주소 검사
   await waitFor(`typeof cur !== 'undefined' && document.querySelector('.hot')`); await waitImg();
 
   console.log('1. 홈 → 검색 → 입력 → 결과');
